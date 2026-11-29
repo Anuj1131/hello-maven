@@ -2,11 +2,6 @@
 pipeline {
     agent any
 
-    tools {
-        maven 'Maven3'
-        jdk 'JDK17'
-    }
-
     triggers {
         pollSCM('H/5 * * * *')
     }
@@ -16,6 +11,13 @@ pipeline {
             steps {
                 git branch: 'main',
                     url: 'https://github.com/Anuj1131/hello-maven.git'
+            }
+        }
+
+        stage('Check Java and Maven') {
+            steps {
+                bat 'java -version'
+                bat 'mvn -version'
             }
         }
 
