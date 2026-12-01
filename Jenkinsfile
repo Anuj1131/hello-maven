@@ -27,24 +27,24 @@ pipeline {
 
         stage('Build') {
             steps {
-                bat '"C:\\Program Files\\apache-maven-3.9.16\\bin\\mvn.cmd" -version'
+                bat '"C:\\Program Files\\apache-maven-3.9.16\\bin\\mvn.cmd" -B clean compile'
             }
         }
 
         stage('Test') {
             steps {
-                bat '"C:\\Program Files\\apache-maven-3.9.16\\bin\\mvn.cmd" -version'
+                bat '"C:\\Program Files\\apache-maven-3.9.16\\bin\\mvn.cmd" -B test'
             }
             post {
                 always {
-                    junit 'target/surefire-reports/*.xml'
+                    junit testResults: 'target/surefire-reports/*.xml', allowEmptyResults: true
                 }
             }
         }
 
         stage('Package') {
             steps {
-                bat '"C:\\Program Files\\apache-maven-3.9.16\\bin\\mvn.cmd" -version'
+                bat '"C:\\Program Files\\apache-maven-3.9.16\\bin\\mvn.cmd" -B package -DskipTests'
             }
         }
     }
