@@ -1,6 +1,10 @@
 
 pipeline {
     agent any
+        environment {
+        JAVA_HOME = 'C:\\Users\\DELL\\AppData\\Local\\Programs\\Eclipse Adoptium\\jdk-17.0.7.7-hotspot'
+        PATH = "C:\\Users\\DELL\\AppData\\Local\\Programs\\Eclipse Adoptium\\jdk-17.0.7.7-hotspot\\bin;${env.PATH}"
+    }
 
     triggers {
         pollSCM('H/5 * * * *')
