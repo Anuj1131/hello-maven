@@ -1,7 +1,8 @@
 
 pipeline {
     agent any
-        environment {
+
+    environment {
         JAVA_HOME = 'C:\\Users\\DELL\\AppData\\Local\\Programs\\Eclipse Adoptium\\jdk-17.0.7.7-hotspot'
         PATH = "C:\\Users\\DELL\\AppData\\Local\\Programs\\Eclipse Adoptium\\jdk-17.0.7.7-hotspot\\bin;${env.PATH}"
     }
@@ -11,6 +12,17 @@ pipeline {
     }
 
     stages {
+
+        stage('Slack Build Started') {
+            steps {
+                slackSend(
+                    channel: '#jenkins-builds',
+                    color: 'warning',
+                    message: "BUILD STARTED: ${env.JOB_NAME} #${env.BUILD_NUMBER}"
+                )
+            }
+        }
+
         stage('Checkout') {
             steps {
                 git branch: 'main',
@@ -37,7 +49,8 @@ pipeline {
             }
             post {
                 always {
-                    junit testResults: 'target/surefire-reports/*.xml', allowEmptyResults: true
+                    junit testResults: 'target/surefire-reports/*.xml',
+                        allowEmptyResults: true
                 }
             }
         }
@@ -53,9 +66,23 @@ pipeline {
         success {
             archiveArtifacts artifacts: 'target/*.jar',
                 fingerprint: true
+
+            slackSend(
+                channel: '#jenkins-builds',
+                color: 'good',
+                message: "BUILD SUCCESSFUL: ${env.JOB_NAME} #${env.BUILD_NUMBER}"
+            )
         }
+
         failure {
             echo 'Build failed - check console output.'
+
+            slackSend(
+                channel: '#jenkins-builds',
+                color: 'danger',
+                message: "BUILD FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}"
+            )
         }
     }
 }
+
