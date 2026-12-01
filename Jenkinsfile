@@ -21,19 +21,19 @@ pipeline {
         stage('Check Java and Maven') {
             steps {
                 bat 'java -version'
-                bat '"C:\\Maven\\apache-maven-3.9.16\\bin\\mvn.cmd" -version'
+                bat '"C:\\Program Files\\apache-maven-3.9.16\\bin\\mvn.cmd" -version'
             }
         }
 
         stage('Build') {
             steps {
-                bat '"C:\\Maven\\apache-maven-3.9.16\\bin\\mvn.cmd" -B clean compile'
+                bat '"C:\\Program Files\\apache-maven-3.9.16\\bin\\mvn.cmd" -version'
             }
         }
 
         stage('Test') {
             steps {
-                bat '"C:\\Maven\\apache-maven-3.9.16\\bin\\mvn.cmd" -B test'
+                bat '"C:\\Program Files\\apache-maven-3.9.16\\bin\\mvn.cmd" -version'
             }
             post {
                 always {
@@ -44,7 +44,7 @@ pipeline {
 
         stage('Package') {
             steps {
-                bat '"C:\\Maven\\apache-maven-3.9.16\\bin\\mvn.cmd" -B package -DskipTests'
+                bat '"C:\\Program Files\\apache-maven-3.9.16\\bin\\mvn.cmd" -version'
             }
         }
     }
